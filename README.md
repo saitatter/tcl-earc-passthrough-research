@@ -113,6 +113,7 @@ See **[device-changes-20261123](docs/device-changes-20261123.md)** for the exact
 | Decoder / kernel / DSP internals | [decoder-dispatch-and-parser](docs/decoder-dispatch-and-parser.md), [decoder-config-contract](docs/decoder-config-contract.md), [mm-dsp-input-boundary](docs/mm-dsp-input-boundary.md), [kernel-audio-driver-audit](docs/kernel-audio-driver-audit.md) |
 | IEC61937 / eARC design | [custom-firmware-iec61937](docs/custom-firmware-iec61937.md), [iec-client-experiment](docs/iec-client-experiment.md), [earc-endpoint-and-policy](docs/earc-endpoint-and-policy.md), [iec-mat-carrier-reference](docs/iec-mat-carrier-reference.md) |
 | Rooting (UART / U-Boot) | [c9k-hdmi-service-uart](docs/c9k-hdmi-service-uart.md), [c9k-v670-uart-root-attempt](docs/c9k-v670-uart-root-attempt-2026-11-23.md) |
+| Rooting on 65C6K V643 / AU02 | [C6K UART/Magisk case and evidence](docs/c6k-v643-root/README.md) |
 | Device changes (debloat / launcher / updates) | [device-changes-20261123](docs/device-changes-20261123.md) |
 | Debloat / privacy analysis | [privacy-manifest-results](docs/privacy-manifest-results.md), [privacy-inventory-results](docs/privacy-inventory-results.md) |
 | Build, deploy, test | [reproduction](docs/reproduction.md) |
