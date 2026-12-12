@@ -1,6 +1,12 @@
 name: Host diagnostics tests
 on: [push, pull_request, workflow_dispatch]
 jobs:
+  boot-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/test_boot_tools.py -b
+      - run: pwsh -File tools/test_serial.ps1
   parser:
     runs-on: ubuntu-latest
     steps:

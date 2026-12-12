@@ -27,9 +27,10 @@ param(
 )
 
 function Find-CH340Port {
-  $dev = Get-CimInstance Win32_PnPEntity -ErrorAction SilentlyContinue |
-         Where-Object { $_.Name -match 'CH340|USB-SERIAL' -and $_.Name -match '\((COM\d+)\)' } |
-         Select-Object -First 1
+  $devices = @(Get-CimInstance Win32_PnPEntity -ErrorAction SilentlyContinue |
+         Where-Object { $_.Name -match 'CH340|USB-SERIAL' -and $_.Name -match '\((COM\d+)\)' })
+  if ($devices.Count -gt 1) { throw "Multiple serial adapters found. Specify -Port." }
+  $dev = $devices | Select-Object -First 1
   if ($dev -and $dev.Name -match '\((COM\d+)\)') { return $Matches[1] }
   return $null
 }

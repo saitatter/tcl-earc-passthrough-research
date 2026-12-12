@@ -27,6 +27,8 @@ def parse(path):
     if hv not in (3, 4):
         # v0-2 have different layout; this tool targets the v3/v4 used by this device
         raise SystemExit(f"{path}: header version {hv} not supported by this verifier")
+    if not kern:
+        raise SystemExit(f"{path}: empty kernel")
     koff = PAGE
     kernel_end = koff + kern
     if kernel_end > len(d):
@@ -53,7 +55,9 @@ def main():
     if len(sys.argv) != 3:
         raise SystemExit(__doc__)
     s = parse(sys.argv[1]); p = parse(sys.argv[2])
-    ok = True
+    ok = (s["size"], s["hv"]) == (p["size"], p["hv"])
+    if not ok:
+        print("[FAIL] Image size or header version changed.")
     print(f"stock   : size={s['size']} hv={s['hv']} kernel={s['kern']} ramdisk={s['rd']}")
     print(f"patched : size={p['size']} hv={p['hv']} kernel={p['kern']} ramdisk={p['rd']}")
 
