@@ -1,5 +1,7 @@
 # TCL MT5896 / Pentonic eARC TrueHD Dolby Atmos MAT Bypass — Architecture & Porting Guide
 
+[Documentation](README.md) · [Using the packaged module](playback.md) · [Live results](results.md)
+
 This guide documents the working internal Android TV → eARC TX lossless **Dolby TrueHD Atmos (MAT 2.0 / IEC61937)** bypass proven on **TCL 65C9K (G08_4K_GB, MT5896, Android 14, firmware V670 AU04)** and explains how to discover the model/firmware-specific addresses and symbol CRCs to port it to other MediaTek Pentonic / MT5896 / MT96xx TCL TVs.
 
 ---
@@ -160,7 +162,7 @@ What these two patches do:
 ### Step 6: Install the Magisk module and verify
 
 Assemble `/data/adb/modules/tcl_earc_mat_bypass/` on the TV:
-- `module.prop`, `service.sh`, `sepolicy.rule` (from `magisk/tcl_earc_mat_bypass/`)
+- `module.prop`, `service.sh`, `sepolicy.rule` and executable [earc_watchdog.sh](../magisk/tcl_earc_mat_bypass/earc_watchdog.sh) from `magisk/tcl_earc_mat_bypass/`. The service starts the watchdog for eARC recovery after standby.
 - `tcl_earc_mat.ko` (from Step 3)
 - `system/vendor/lib/hw/audio.primary.merak.orig.so` (copy of stock `/vendor/lib/hw/audio.primary.merak.so`, context `same_process_hal_file`)
 - `system/vendor/lib/hw/audio.primary.merak.so` (our shim from Step 4, context `same_process_hal_file`)

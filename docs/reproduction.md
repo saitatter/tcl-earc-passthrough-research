@@ -1,4 +1,8 @@
-# Reproduction guide
+# Build and run AudioProbe
+
+[Documentation](README.md) · [Playback setup](playback.md)
+
+AudioProbe tests the TV audio paths. Keep receiver volume low when testing encoded formats.
 
 ## Prerequisites and setup
 

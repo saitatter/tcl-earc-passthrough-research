@@ -1,6 +1,6 @@
 # V670 eARC timing measurements, 2026-11-25
 
-The Q85H Pro returned latency byte 0 from video9 before playback and during confirmed 48 kHz Moonfin TrueHD playback. The V670 getter uses cached receiver state. Its direct HWREG getter is selected in stub mode. Keep the manual offset for this combination.
+The Q85H Pro returned latency byte 0 from video9 before playback and during confirmed 48 kHz Moonfin TrueHD playback. The V670 getter uses cached receiver state. Its direct HWREG getter is selected in stub mode. This measurement predates automatic video delay compensation. Since v1.1.0 the manual offset is an optional trim.
 
 Three independent opens with the carrier running and no user payload produced the following observations. The driver tagged the completed DEC-R2 slot during ring lock. The stock diagnostic returned the SE DSP pointer in 16-byte units. The first return of the read loop corresponds to the requested address, 0x1113.
 
