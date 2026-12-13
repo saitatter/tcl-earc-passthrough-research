@@ -47,6 +47,8 @@ See **[device-changes-20261123](device-changes-20261123.md)** for the exact pack
 - **Launcher:** [cleanyourtv](https://github.com/gathin23/cleanyourtv) `com.gathin.tvhome`, built with
   `stock_home_redirect=launcherx` and set up in safe redirect mode (stock `launcherx` kept as fallback). A Magisk
   `service.d` boot script re-asserts the Home-key accessibility redirect on every boot (Android clears it otherwise).
-- **Updates off:** `settings put global ota_disable_automatic_update 1`.
+- **Updates off:** `settings put global ota_disable_automatic_update 1`. On a 65C6K V643 the TCL updater ignored this flag
+  and installed V674 into the inactive slot. See [TCL OTA on the C6K](c6k-v643-tcl-ota-2026-12-13.md) for cancelling a
+  pending update and disabling the updater.
 - Partition backups (18 critical partitions + SHA-256 manifest) are on USB; host copy of the manifest in
   git-ignored `private/backups_20261123/`.

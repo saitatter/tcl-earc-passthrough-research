@@ -15,7 +15,7 @@
 ## Device records
 
 - **65C9K V670 / AU04** — [Service connector](c9k-hdmi-service-uart.md), [root session](c9k-v670-uart-root-attempt-2026-11-23.md), [launcher, packages and restore steps](device-changes-20261123.md).
-- **65C6K V643 / AU02** — [Root access](c6k-v643-root/README.md) and [UART evidence](c6k-v643-root/evidence.md). Audio module compatibility remains untested.
+- **65C6K V643 / AU02** — [Root access](c6k-v643-root/README.md), [UART evidence](c6k-v643-root/evidence.md) and [TCL OTA self-install and updater block](c6k-v643-tcl-ota-2026-12-13.md). Audio module compatibility remains untested.
 - **Optional device research** — [Privacy audit](privacy-audit.md), [package inventory](privacy-inventory-results.md), [manifest findings](privacy-manifest-results.md) and [HDMI input labels](hdmi2-tvinputservice-label-audit-2026-11-24.md).
 
 ## Research archive

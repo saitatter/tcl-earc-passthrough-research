@@ -75,6 +75,11 @@ unlocked and Magisk present, a full OTA would in any case fail to apply (modifie
 flag plus declining any manual prompt is the practical "updates off". Re-enable: `settings put global
 ota_disable_automatic_update 0`.
 
+> **Update (2026-12-13, 65C6K V643):** on that unit the TCL updater `com.tcl.ttvs/.versionUpdateApp` ignored the flag. It
+> installed a full V674 A/B payload into the inactive slot of the rooted, unlocked TV and set that slot active. The
+> install did not fail on the modified `boot`. Cancelling it and disabling the updater are described in
+> [TCL OTA on the C6K](c6k-v643-tcl-ota-2026-12-13.md). This C9K unit was not rechecked.
+
 Revert the launcher:
 ```
 adb shell settings put secure enabled_accessibility_services ""
